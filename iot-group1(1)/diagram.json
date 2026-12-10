@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "Mohamed Anis KERMICHE",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -82.4, "left": -218.58, "attrs": {} },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "door",
+      "top": 40,
+      "left": -190,
+      "attrs": { "value": "" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "window",
+      "top": 100,
+      "left": -190,
+      "attrs": { "value": "" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "siren",
+      "top": 190,
+      "left": -230,
+      "attrs": { "color": "red", "label": "Siren" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 150,
+      "left": -210,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pir:VCC", "esp:3V3", "red", [] ],
+    [ "pir:GND", "esp:GND.1", "black", [] ],
+    [ "pir:OUT", "esp:27", "green", [] ],
+    [ "door:2", "esp:14", "orange", [] ],
+    [ "door:1", "esp:GND.1", "black", [] ],
+    [ "window:2", "esp:13", "purple", [] ],
+    [ "window:1", "esp:GND.1", "black", [] ],
+    [ "esp:26", "r1:1", "red", [] ],
+    [ "r1:2", "siren:A", "red", [] ],
+    [ "siren:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
